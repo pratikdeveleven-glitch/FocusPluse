@@ -57,7 +57,7 @@ class ReferralRequest(BaseModel): code:str
 @app.get('/')
 def root(): return {'name':'FocusPulse API','version':'3.0.0','docs':'/docs'}
 @app.get('/api/health')
-def health(): return {'status':'ok','database':'sqlite'}
+def health(): return {'status':'ok','database':engine.dialect.name}
 @app.post('/api/auth/request-otp')
 def request_otp(p:OTPRequest,db:Session=Depends(get_db)):
     if OTP_MODE!='sandbox': raise HTTPException(501,'Configure an email/SMS OTP provider before disabling sandbox mode')

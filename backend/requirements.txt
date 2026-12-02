@@ -5,3 +5,6 @@ pydantic[email]>=2.8,<3.0
 PyJWT>=2.8,<3.0
 
 tzdata>=2024.1; platform_system == "Windows"
+
+psycopg[binary]>=3.2,<4.0
+python-dotenv>=1.0,<2.0
