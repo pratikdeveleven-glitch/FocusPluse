@@ -12,7 +12,17 @@ from .models import User, OTPCode, RoutineItem, StudySession, DailyState, Settin
 
 Base.metadata.create_all(bind=engine)
 app=FastAPI(title='FocusPulse API',version='3.0.0',description='Personal study companion with OTP sandbox authentication')
-app.add_middleware(CORSMiddleware,allow_origins=['http://localhost:5173','http://127.0.0.1:5173'],allow_credentials=True,allow_methods=['*'],allow_headers=['*'])
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://focus-pluse-lzff.vercel.app",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # Fixed IST offset avoids missing Windows IANA timezone databases.
 TZ=timezone(timedelta(hours=5, minutes=30), name='IST')
 SECRET=os.getenv('FOCUSPULSE_SECRET','DEV_ONLY_CHANGE_THIS_SECRET_BEFORE_DEPLOYMENT')
