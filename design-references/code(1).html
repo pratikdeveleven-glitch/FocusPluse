@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>FocusPulse</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"inverse-surface":"#dfe2ef","on-tertiary":"#003640","primary-fixed":"#e1e0ff","on-tertiary-fixed":"#001f26","secondary-fixed-dim":"#d0bcff","on-surface":"#dfe2ef","tertiary-fixed-dim":"#4cd7f6","on-background":"#dfe2ef","outline":"#908fa0","tertiary-fixed":"#acedff","surface-bright":"#353943","outline-variant":"#464554","inverse-primary":"#494bd6","inverse-on-surface":"#2c303a","primary-container":"#8083ff","on-secondary-fixed":"#23005c","secondary":"#d0bcff","on-tertiary-fixed-variant":"#004e5c","on-secondary-container":"#c4abff","surface-variant":"#31353f","tertiary":"#4cd7f6","error":"#ffb4ab","on-secondary":"#3c0091","on-secondary-fixed-variant":"#5516be","error-container":"#93000a","secondary-container":"#571bc1","on-primary":"#1000a9","background":"#0f131c","surface-dim":"#0f131c","surface-container-high":"#262a34","surface-container-lowest":"#0a0e17","secondary-fixed":"#e9ddff","on-error-container":"#ffdad6","primary":"#c0c1ff","on-error":"#690005","surface-container":"#1c1f29","tertiary-container":"#009eb9","surface-tint":"#c0c1ff","surface-container-highest":"#31353f","primary-fixed-dim":"#c0c1ff","surface":"#0f131c","on-primary-fixed-variant":"#2f2ebe","on-surface-variant":"#c7c4d7","on-primary-container":"#0d0096","surface-container-low":"#181b25","on-tertiary-container":"#002f38","on-primary-fixed":"#07006c"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin-lg":"3rem","margin":"1rem","gutter-md":"1.5rem","gutter":"1rem","space-xl":"2.5rem","space-lg":"1.5rem","gutter-lg":"2rem","space-xs":"0.25rem","space-sm":"0.5rem","space-md":"1rem","margin-md":"2rem"},"fontFamily":{"body-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Space Grotesk"],"body-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"label-sm":["JetBrains Mono"],"label-lg":["JetBrains Mono"],"headline-md":["Space Grotesk"],"headline-sm":["Space Grotesk"],"headline-lg":["Space Grotesk"],"headline-xl":["Space Grotesk"],"label-md":["JetBrains Mono"],"headline-xl-mobile":["Space Grotesk"]},"fontSize":{"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"label-sm":["10px",{"lineHeight":"14px","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"500"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"600"}],"headline-xl":["48px",{"lineHeight":"56px","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"headline-xl-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface min-h-screen relative selection:bg-primary-container selection:text-on-primary-container"><div class="fixed inset-0 pointer-events-none -z-10 bg-[radial-gradient(circle_at_20%_15%,rgba(128,131,255,0.08),transparent_40%),radial-gradient(circle_at_85%_25%,rgba(76,215,246,0.06),transparent_40%),radial-gradient(circle_at_50%_90%,rgba(87,27,193,0.07),transparent_50%)]"></div><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 w-full px-gutter-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shadow-[0_0_16px_rgba(192,193,255,0.25)]"><span class="material-symbols-outlined text-[20px]">psychology</span></div><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold">FocusPulse</span></div><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-high/60"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-tertiary opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-tertiary"></span></span><span class="font-label-sm text-label-sm text-tertiary tracking-wide">FastAPI Connected • SQLite Live</span></div><div class="hidden lg:flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-secondary-container/30 text-secondary"><span class="font-label-sm text-label-sm">•</span><span class="font-label-sm text-label-sm font-medium tracking-tight">14 Days Streak</span></div></div><nav class="flex items-center gap-space-xs bg-surface-container-low/70 p-space-xs rounded-xl" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-[0_0_12px_rgba(128,131,255,0.3)]"><a class="px-space-md py-space-xs rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="routine" href="#">Routine</a><a class="px-space-md py-space-xs rounded-lg font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-200" data-path="study-timer" href="#">Study Timer</a><a aria-current="page" class="px-space-md py-space-xs rounded-lg transition-all duration-200 bg-primary-container text-on-primary-container font-semibold shadow-[0_0_12px_rgba(128,131,255,0.3)]" data-path="progress-and-reset" href="#">Progress &amp; Reset</a></nav><div class="flex items-center gap-space-md"><div class="hidden md:flex items-center gap-space-md font-label-md text-label-md text-on-surface-variant"><div class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-high/40"><span class="material-symbols-outlined text-[16px] text-tertiary">schedule</span><span class="text-on-surface font-medium">09:41 AM</span></div><div class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-high/40"><span class="material-symbols-outlined text-[16px] text-primary">timelapse</span><span class="text-on-surface font-medium">135 / 180 min goal</span></div></div><button class="p-space-xs rounded-lg bg-surface-container-high text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-colors" title="Toggle Ambient Soundscape" type="button"><span class="material-symbols-outlined text-[18px]">headphones</span></button><a class="font-label-sm text-label-sm px-space-sm py-space-xs rounded-lg bg-surface-container-high text-tertiary-fixed-dim hover:bg-surface-variant hover:text-on-surface transition-colors font-medium" data-path="api-docs" href="#">/docs</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-4rem)]"><div class="flex flex-col w-full px-gutter-lg py-space-lg gap-space-xl">
+<!-- Top Operational Banner & Streak Hero -->
+<section class="relative w-full rounded-xl bg-surface-container-high/40 p-space-lg shadow-xl overflow-hidden backdrop-blur-xl">
+<div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none"></div>
+<div class="absolute left-1/3 -bottom-20 w-80 h-80 rounded-full bg-tertiary-container/15 blur-3xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs max-w-2xl">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-space-xs rounded-full bg-secondary-container/40 text-secondary font-label-sm text-label-sm font-semibold tracking-wider flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+            ACTIVE CASCADE PROTOCOL
+          </span>
+<span class="font-label-sm text-label-sm text-tertiary">SYSTEM_ID: FP-NODE-094</span>
+</div>
+<div class="flex items-baseline gap-space-sm flex-wrap mt-space-xs">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="material-symbols-outlined text-[36px] drop-shadow-[0_0_12px_rgba(208,188,255,0.7)] animate-pulse" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-headline-xl text-headline-xl text-on-surface tracking-tight" id="streak-counter-value">14</span>
+</div>
+<span class="font-headline-md text-headline-md text-on-surface">Day Consistency Streak!</span>
+<span class="font-body-md text-body-md text-on-surface-variant font-medium self-end pb-1">
+            (Personal best: <span class="text-tertiary font-bold">21 days</span> • 67% to record)
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xl">
+          Daily focus protocol unbroken since cycle start. SQLite ledger records 28 verified deep-work milestones this fortnight.
+        </p>
+</div>
+<!-- Weekly Heatmap Grid -->
+<div class="flex flex-col gap-space-xs bg-surface-container-lowest/70 p-space-md rounded-xl shadow-inner min-w-[320px]">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Weekly Micro-Heatmap (Mon-Sun)</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold">135 min Today</span>
+</div>
+<div class="grid grid-cols-7 gap-2 text-center">
+<!-- Mon -->
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">M</span>
+<div class="w-9 h-11 rounded bg-tertiary/20 flex flex-col justify-end p-1 shadow-sm group hover:scale-105 transition-transform cursor-pointer relative" title="Mon: 90m / 4 tasks">
+<div class="w-full bg-tertiary rounded-xs h-3/4"></div>
+</div>
+<span class="font-label-sm text-[9px] text-on-surface-variant">90m</span>
+</div>
+<!-- Tue -->
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">T</span>
+<div class="w-9 h-11 rounded bg-tertiary/20 flex flex-col justify-end p-1 shadow-sm group hover:scale-105 transition-transform cursor-pointer relative" title="Tue: 120m / 5 tasks">
+<div class="w-full bg-tertiary rounded-xs h-full shadow-[0_0_8px_rgba(76,215,246,0.6)]"></div>
+</div>
+<span class="font-label-sm text-[9px] text-on-surface-variant">120m</span>
+</div>
+<!-- Wed -->
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">W</span>
+<div class="w-9 h-11 rounded bg-tertiary/20 flex flex-col justify-end p-1 shadow-sm group hover:scale-105 transition-transform cursor-pointer relative" title="Wed: 60m / 3 tasks">
+<div class="w-full bg-tertiary/60 rounded-xs h-1/2"></div>
+</div>
+<span class="font-label-sm text-[9px] text-on-surface-variant">60m</span>
+</div>
+<!-- Thu -->
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">T</span>
+<div class="w-9 h-11 rounded bg-tertiary/20 flex flex-col justify-end p-1 shadow-sm group hover:scale-105 transition-transform cursor-pointer relative" title="Thu: 140m / 6 tasks">
+<div class="w-full bg-tertiary rounded-xs h-full shadow-[0_0_8px_rgba(76,215,246,0.6)]"></div>
+</div>
+<span class="font-label-sm text-[9px] text-on-surface-variant">140m</span>
+</div>
+<!-- Fri -->
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">F</span>
+<div class="w-9 h-11 rounded bg-tertiary/20 flex flex-col justify-end p-1 shadow-sm group hover:scale-105 transition-transform cursor-pointer relative" title="Fri: 110m / 5 tasks">
+<div class="w-full bg-tertiary/80 rounded-xs h-4/5"></div>
+</div>
+<span class="font-label-sm text-[9px] text-on-surface-variant">110m</span>
+</div>
+<!-- Sat -->
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant">S</span>
+<div class="w-9 h-11 rounded bg-tertiary/20 flex flex-col justify-end p-1 shadow-sm group hover:scale-105 transition-transform cursor-pointer relative" title="Sat: 80m / 4 tasks">
+<div class="w-full bg-tertiary/70 rounded-xs h-3/5"></div>
+</div>
+<span class="font-label-sm text-[9px] text-on-surface-variant">80m</span>
+</div>
+<!-- Sun (Today - Glowing) -->
+<div class="flex flex-col items-center gap-1">
+<span class="font-label-sm text-label-sm text-secondary font-bold">S</span>
+<div class="w-9 h-11 rounded bg-secondary-container/40 flex flex-col justify-end p-1 shadow-[0_0_12px_rgba(208,188,255,0.4)] group hover:scale-105 transition-transform cursor-pointer relative" title="Sun (Today): 135m / 5 tasks">
+<div class="w-full bg-secondary rounded-xs h-[85%] shadow-[0_0_10px_rgba(208,188,255,0.9)] animate-pulse"></div>
+</div>
+<span class="font-label-sm text-[9px] text-secondary font-bold">135m</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Distribution & Analytics Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Topic Breakdown Card -->
+<div class="lg:col-span-7 flex flex-col justify-between bg-surface-container-low p-space-lg rounded-xl shadow-lg relative overflow-hidden">
+<div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">donut_small</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Cognitive Focus Breakdown</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant px-space-sm py-space-xs rounded bg-surface-container-high">Today: 135 mins total</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+          Synchronized logs extracted directly from current SQLite active session chunk.
+        </p>
+<!-- Segmented Stack Bar -->
+<div class="w-full h-4 rounded-full bg-surface-container-lowest mt-space-md flex overflow-hidden p-0.5 shadow-inner">
+<div class="h-full bg-primary-container rounded-l-full" style="width: 55.5%;" title="Python &amp; Backend: 75m"></div>
+<div class="h-full bg-tertiary" style="width: 33.3%;" title="Math &amp; Algorithms: 45m"></div>
+<div class="h-full bg-secondary rounded-r-full" style="width: 11.2%;" title="Reading: 15m"></div>
+</div>
+<!-- Topic Rows -->
+<div class="flex flex-col gap-space-sm mt-space-md">
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container/60 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-primary-container shadow-[0_0_6px_rgba(128,131,255,0.7)]"></span>
+<div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Python &amp; Async Backend</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-space-sm">FastAPI • Pydantic V2</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-primary font-bold">75 min</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-2">55.5%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container/60 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-tertiary shadow-[0_0_6px_rgba(76,215,246,0.7)]"></span>
+<div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Math &amp; Graph Algorithms</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-space-sm">Dynamic Programming</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-tertiary font-bold">45 min</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-2">33.3%</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-lg bg-surface-container/60 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-secondary shadow-[0_0_6px_rgba(208,188,255,0.7)]"></span>
+<div>
+<span class="font-body-md text-body-md text-on-surface font-medium">Distributed Systems Papers</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-space-sm">Raft Consensus</span>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-md text-label-md text-secondary font-bold">15 min</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-2">11.2%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-md mt-space-md text-on-surface-variant font-label-sm text-label-sm">
+<span>Daily Target: 180 min</span>
+<span class="text-tertiary">45 min remaining for gold tier</span>
+</div>
+</div>
+<!-- Routine Completion Gauge Card -->
+<div class="lg:col-span-5 flex flex-col justify-between bg-surface-container-low p-space-lg rounded-xl shadow-lg relative overflow-hidden">
+<div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]">task_alt</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Weekly Adherence</h2>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-container/30 px-space-sm py-space-xs rounded-full font-semibold">
+            +12% vs prev
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">
+          Aggregated across 7 routine gates: cold review, focus blocks, mobility, and evening digest.
+        </p>
+<!-- Donut & Stats Hybrid -->
+<div class="flex items-center justify-center gap-space-lg my-space-md">
+<div class="relative w-36 h-36 flex items-center justify-center">
+<!-- Inline SVG Gauge -->
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 120 120">
+<circle class="text-surface-container-highest" cx="60" cy="60" fill="transparent" r="50" stroke="currentColor" stroke-width="10"></circle>
+<circle class="text-tertiary transition-all duration-1000 ease-out" cx="60" cy="60" fill="transparent" r="50" stroke="currentColor" stroke-dasharray="314.159" stroke-dashoffset="91.1" stroke-linecap="round" stroke-width="10" style="filter: drop-shadow(0 0 6px rgba(76, 215, 246, 0.4));"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline-lg text-headline-lg font-bold text-on-surface">71%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">COMPLETE</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Checks Finalized</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">34 / 48</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pushed to Archive</span>
+<span class="font-headline-sm text-headline-sm text-secondary">6 deferred</span>
+</div>
+<div class="flex items-center gap-1 font-label-sm text-label-sm text-tertiary mt-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>Efficiency Peak</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Metrics Strip -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Morning Protocol</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">100%</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Evening Sync</span>
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">Pending</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Core 'End of Day Reset' Terminal Section -->
+<section class="flex flex-col bg-surface-container p-space-lg rounded-xl shadow-xl relative overflow-hidden">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-md">
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[22px]">terminal</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-bold tracking-tight">End-of-Day Ledger Reset Terminal</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+          Executes <code class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-container-highest text-tertiary">POST /api/day/reset</code>. Archives remaining items, commits snapshots, and increments streak.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm self-start md:self-auto">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-ping"></span>
+<span class="font-label-sm text-label-sm text-tertiary tracking-wide uppercase">FastAPI Daemon Ready</span>
+</div>
+</div>
+<!-- Interactive Reset Form -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mt-space-xs">
+<!-- Reflection Textarea -->
+<div class="lg:col-span-8 flex flex-col gap-space-sm">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center justify-between" for="daily-reflection">
+<span>DAILY SYNAPSE REFLECTION • [Wins &amp; Tomorrow's Absolute Priority]</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Markdown supported</span>
+</label>
+<textarea class="w-full bg-surface-container-lowest text-on-surface p-space-md rounded-lg font-body-md text-body-md resize-none shadow-inner focus:outline-none focus:bg-surface-container-high transition-all placeholder:text-on-surface-variant/40" id="daily-reflection" placeholder="- Captured foundational understanding of Asyncio event loop internals.
+- Completed 75 mins of intensive programming without notification switches.
+- Priority 1 Tomorrow: Finalize SQLite database migration script schema v3." rows="5"></textarea>
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+            Encrypted in local SQLite `daily_reflections` partition
+          </span>
+<span id="char-counter">142 chars typed</span>
+</div>
+</div>
+<!-- State & Energy Selector -->
+<div class="lg:col-span-4 flex flex-col justify-between bg-surface-container-low p-space-md rounded-lg shadow-sm">
+<div class="flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-semibold uppercase tracking-wider">
+            Cognitive State / Energy
+          </span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Rate today's mental endurance level to train weekly velocity predictions.
+          </p>
+<!-- 5 Cyber Emoji/Icons -->
+<div class="grid grid-cols-5 gap-space-xs my-space-xs" id="mood-selector">
+<button class="mood-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-all text-on-surface-variant hover:text-on-surface" data-mood="1" type="button">
+<span class="material-symbols-outlined text-[24px]">battery_1_bar</span>
+<span class="font-label-sm text-[10px] mt-1">Drained</span>
+</button>
+<button class="mood-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-all text-on-surface-variant hover:text-on-surface" data-mood="2" type="button">
+<span class="material-symbols-outlined text-[24px]">battery_3_bar</span>
+<span class="font-label-sm text-[10px] mt-1">Fatigued</span>
+</button>
+<button class="mood-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-all text-on-surface-variant hover:text-on-surface" data-mood="3" type="button">
+<span class="material-symbols-outlined text-[24px]">battery_5_bar</span>
+<span class="font-label-sm text-[10px] mt-1">Steady</span>
+</button>
+<button class="mood-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container-highest text-secondary shadow-[0_0_10px_rgba(208,188,255,0.4)] transition-all" data-mood="4" type="button">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">battery_charging_full</span>
+<span class="font-label-sm text-[10px] mt-1 font-bold">Sharpened</span>
+</button>
+<button class="mood-btn flex flex-col items-center justify-center p-2 rounded-lg bg-surface-container hover:bg-surface-container-high transition-all text-on-surface-variant hover:text-on-surface" data-mood="5" type="button">
+<span class="material-symbols-outlined text-[24px]">bolt</span>
+<span class="font-label-sm text-[10px] mt-1">Hyper</span>
+</button>
+</div>
+</div>
+<!-- Trigger Button -->
+<div class="mt-space-md">
+<button class="w-full py-space-sm px-space-md rounded-lg bg-primary text-on-primary font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-space-sm shadow-[0_0_20px_rgba(192,193,255,0.4)] hover:shadow-[0_0_28px_rgba(192,193,255,0.7)] hover:scale-[1.02] active:scale-[0.98] transition-all" id="trigger-reset-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">restart_alt</span>
+<span>Execute Reset Protocol</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Live SQLite Explorer & Schema Inspector -->
+<section class="flex flex-col bg-surface-container-low p-space-lg rounded-xl shadow-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[20px]">database</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Live SQLite Ledger State</h3>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Real-time local database tables stored in memory and synchronized via SQLAlchemy ORM.</span>
+</div>
+</div>
+<!-- Swagger Pill / Docs Trigger -->
+<a class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-high text-tertiary-fixed-dim hover:bg-surface-container hover:text-on-surface transition-all font-label-sm text-label-sm" href="#swagger" onclick="alert('Accessing /docs endpoint: FastAPI Swagger UI interface ready with OpenAPI v3.1 schema.'); return false;">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-bold">Swagger UI:</span>
+<span class="underline">Explore /docs</span>
+<span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+</a>
+</div>
+<!-- Table Selection Tabs -->
+<div class="flex items-center gap-space-xs mt-space-sm">
+<button class="px-space-md py-space-xs rounded-lg font-label-md text-label-md bg-primary-container text-on-primary-container font-semibold transition-all" id="tab-btn-study" onclick="switchDbTab('study')" type="button">
+        StudySession (n=3)
+      </button>
+<button class="px-space-md py-space-xs rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" id="tab-btn-routine" onclick="switchDbTab('routine')" type="button">
+        RoutineItem (n=7)
+      </button>
+<button class="px-space-md py-space-xs rounded-lg font-label-md text-label-md bg-surface-container text-on-surface-variant hover:text-on-surface transition-all" id="tab-btn-daily" onclick="switchDbTab('daily')" type="button">
+        DailyState (n=14)
+      </button>
+</div>
+<!-- Table Container -->
+<div class="mt-space-md rounded-lg overflow-x-auto bg-surface-container-lowest/80 shadow-inner">
+<!-- StudySession Table View -->
+<table class="w-full text-left font-label-sm text-label-sm" id="table-study">
+<thead class="bg-surface-container-high/60 text-on-surface-variant">
+<tr>
+<th class="p-space-sm">id</th>
+<th class="p-space-sm">topic_name</th>
+<th class="p-space-sm">duration_minutes</th>
+<th class="p-space-sm">status</th>
+<th class="p-space-sm">started_at</th>
+<th class="p-space-sm">pydantic_validated</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container/30 text-on-surface">
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">#ss_891</td>
+<td class="p-space-sm font-body-sm text-body-sm font-medium">Python &amp; Async Backend</td>
+<td class="p-space-sm text-tertiary">75</td>
+<td class="p-space-sm"><span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-bold">COMPLETED</span></td>
+<td class="p-space-sm text-on-surface-variant">2025-05-18 07:15:00 UTC</td>
+<td class="p-space-sm text-primary font-bold">TRUE</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">#ss_892</td>
+<td class="p-space-sm font-body-sm text-body-sm font-medium">Math &amp; Graph Algorithms</td>
+<td class="p-space-sm text-tertiary">45</td>
+<td class="p-space-sm"><span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-bold">COMPLETED</span></td>
+<td class="p-space-sm text-on-surface-variant">2025-05-18 08:35:12 UTC</td>
+<td class="p-space-sm text-primary font-bold">TRUE</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">#ss_893</td>
+<td class="p-space-sm font-body-sm text-body-sm font-medium">Distributed Systems Papers</td>
+<td class="p-space-sm text-tertiary">15</td>
+<td class="p-space-sm"><span class="px-2 py-0.5 rounded bg-tertiary-container/30 text-tertiary font-bold">COMPLETED</span></td>
+<td class="p-space-sm text-on-surface-variant">2025-05-18 09:25:40 UTC</td>
+<td class="p-space-sm text-primary font-bold">TRUE</td>
+</tr>
+</tbody>
+</table>
+<!-- RoutineItem Table View (hidden by default) -->
+<table class="w-full text-left font-label-sm text-label-sm hidden" id="table-routine">
+<thead class="bg-surface-container-high/60 text-on-surface-variant">
+<tr>
+<th class="p-space-sm">routine_id</th>
+<th class="p-space-sm">title</th>
+<th class="p-space-sm">slot</th>
+<th class="p-space-sm">is_completed</th>
+<th class="p-space-sm">target_minutes</th>
+<th class="p-space-sm">last_triggered</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container/30 text-on-surface">
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">#rt_01</td>
+<td class="p-space-sm font-body-sm text-body-sm font-medium">Morning Cold Immersion &amp; Water</td>
+<td class="p-space-sm text-primary">06:30</td>
+<td class="p-space-sm"><span class="text-tertiary font-bold">YES</span></td>
+<td class="p-space-sm">15</td>
+<td class="p-space-sm text-on-surface-variant">Today 06:32</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">#rt_02</td>
+<td class="p-space-sm font-body-sm text-body-sm font-medium">Deep Block A: Algorithm Analysis</td>
+<td class="p-space-sm text-primary">07:00</td>
+<td class="p-space-sm"><span class="text-tertiary font-bold">YES</span></td>
+<td class="p-space-sm">90</td>
+<td class="p-space-sm text-on-surface-variant">Today 07:01</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">#rt_03</td>
+<td class="p-space-sm font-body-sm text-body-sm font-medium">Post-Prandial Mobility Drill</td>
+<td class="p-space-sm text-primary">12:30</td>
+<td class="p-space-sm"><span class="text-tertiary font-bold">YES</span></td>
+<td class="p-space-sm">20</td>
+<td class="p-space-sm text-on-surface-variant">Today 12:35</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">#rt_04</td>
+<td class="p-space-sm font-body-sm text-body-sm font-medium">Deep Block B: Backend Implementation</td>
+<td class="p-space-sm text-primary">14:00</td>
+<td class="p-space-sm"><span class="text-tertiary font-bold">YES</span></td>
+<td class="p-space-sm">75</td>
+<td class="p-space-sm text-on-surface-variant">Today 14:03</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">#rt_05</td>
+<td class="p-space-sm font-body-sm text-body-sm font-medium">Distributed Systems Raft Digest</td>
+<td class="p-space-sm text-primary">16:45</td>
+<td class="p-space-sm"><span class="text-tertiary font-bold">YES</span></td>
+<td class="p-space-sm">15</td>
+<td class="p-space-sm text-on-surface-variant">Today 16:45</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">#rt_06</td>
+<td class="p-space-sm font-body-sm text-body-sm font-medium">Physical Workout Protocol</td>
+<td class="p-space-sm text-primary">18:00</td>
+<td class="p-space-sm"><span class="text-error font-bold">UNFINISHED</span></td>
+<td class="p-space-sm">45</td>
+<td class="p-space-sm text-on-surface-variant">-</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">#rt_07</td>
+<td class="p-space-sm font-body-sm text-body-sm font-medium">End of Day Snapshot &amp; Reset</td>
+<td class="p-space-sm text-primary">21:30</td>
+<td class="p-space-sm"><span class="text-secondary font-bold">IN_PROGRESS</span></td>
+<td class="p-space-sm">10</td>
+<td class="p-space-sm text-on-surface-variant">Active</td>
+</tr>
+</tbody>
+</table>
+<!-- DailyState Table View (hidden by default) -->
+<table class="w-full text-left font-label-sm text-label-sm hidden" id="table-daily">
+<thead class="bg-surface-container-high/60 text-on-surface-variant">
+<tr>
+<th class="p-space-sm">snapshot_date</th>
+<th class="p-space-sm">streak_val</th>
+<th class="p-space-sm">study_min_sum</th>
+<th class="p-space-sm">routine_ratio</th>
+<th class="p-space-sm">energy_rating</th>
+<th class="p-space-sm">sqlite_sync_hash</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container/30 text-on-surface">
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">2025-05-18 (Current)</td>
+<td class="p-space-sm text-tertiary font-bold">14</td>
+<td class="p-space-sm">135 min</td>
+<td class="p-space-sm">5/7 (71%)</td>
+<td class="p-space-sm">4 / 5</td>
+<td class="p-space-sm font-mono text-[11px] text-on-surface-variant">a87f9d8e7b1029c...</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">2025-05-17</td>
+<td class="p-space-sm text-tertiary font-bold">13</td>
+<td class="p-space-sm">80 min</td>
+<td class="p-space-sm">4/7 (57%)</td>
+<td class="p-space-sm">3 / 5</td>
+<td class="p-space-sm font-mono text-[11px] text-on-surface-variant">09cb421fa70b991...</td>
+</tr>
+<tr class="hover:bg-surface-container-high/30 transition-colors">
+<td class="p-space-sm font-semibold text-secondary">2025-05-16</td>
+<td class="p-space-sm text-tertiary font-bold">12</td>
+<td class="p-space-sm">110 min</td>
+<td class="p-space-sm">6/7 (85%)</td>
+<td class="p-space-sm">5 / 5</td>
+<td class="p-space-sm font-mono text-[11px] text-on-surface-variant">c381ef10842bbd0...</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Interactive Terminal Simulation Modal / Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-surface-container-lowest/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300" id="reset-modal">
+<div class="w-full max-w-lg mx-margin bg-surface-container-high p-space-lg rounded-xl shadow-2xl flex flex-col gap-space-md border border-primary/20 scale-95 transition-all duration-300" id="reset-modal-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[24px]">published_with_changes</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Executing Daily Snapshot</span>
+</div>
+<span class="font-label-sm text-label-sm px-space-xs py-0.5 rounded bg-surface-variant text-tertiary">200 OK</span>
+</div>
+<!-- Execution Console Log -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg font-label-sm text-label-sm flex flex-col gap-1.5 shadow-inner">
+<div class="text-on-surface-variant flex items-center gap-1.5">
+<span class="text-tertiary">&gt;</span> [FASTAPI] Received POST /api/day/reset
+        </div>
+<div class="text-on-surface-variant flex items-center gap-1.5">
+<span class="text-tertiary">&gt;</span> [SQLITE] Archiving 2 unfinished tasks to back-buffer...
+        </div>
+<div class="text-on-surface-variant flex items-center gap-1.5">
+<span class="text-tertiary">&gt;</span> [LEDGER] Writing DailyState snapshot record #ds_20250518
+        </div>
+<div class="text-on-surface-variant flex items-center gap-1.5">
+<span class="text-tertiary">&gt;</span> [STREAK] Incremented: 14 -&gt; <span class="text-secondary font-bold">15 CONSECUTIVE DAYS!</span>
+</div>
+<div class="text-secondary font-semibold flex items-center gap-1.5 pt-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Cycle reset completed successfully.
+        </div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Ready for tomorrow's 06:30 run.</span>
+<button class="px-space-md py-space-xs rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container hover:text-on-primary-container transition-all" id="close-modal-btn" type="button">
+          Dismiss Terminal
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Dynamic Character Counter
+  const reflectionInput = document.getElementById('daily-reflection');
+  const charCounter = document.getElementById('char-counter');
+  if (reflectionInput && charCounter) {
+    reflectionInput.addEventListener('input', () => {
+      charCounter.textContent = `${reflectionInput.value.length} chars typed`;
+    });
+  }
+
+  // Mood/Energy Selector Interactivity
+  const moodButtons = document.querySelectorAll('.mood-btn');
+  moodButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      moodButtons.forEach(b => {
+        b.classList.remove('bg-surface-container-highest', 'text-secondary', 'shadow-[0_0_10px_rgba(208,188,255,0.4)]');
+        b.classList.add('bg-surface-container', 'text-on-surface-variant');
+      });
+      btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      btn.classList.add('bg-surface-container-highest', 'text-secondary', 'shadow-[0_0_10px_rgba(208,188,255,0.4)]');
+    });
+  });
+
+  // Table Switching
+  function switchDbTab(tabName) {
+    const tabs = ['study', 'routine', 'daily'];
+    tabs.forEach(t => {
+      const btn = document.getElementById(`tab-btn-${t}`);
+      const tbl = document.getElementById(`table-${t}`);
+      if (t === tabName) {
+        btn.classList.add('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+        btn.classList.remove('bg-surface-container', 'text-on-surface-variant');
+        tbl.classList.remove('hidden');
+      } else {
+        btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-semibold');
+        btn.classList.add('bg-surface-container', 'text-on-surface-variant');
+        tbl.classList.add('hidden');
+      }
+    });
+  }
+
+  // End of Day Trigger Simulation
+  const triggerBtn = document.getElementById('trigger-reset-btn');
+  const modal = document.getElementById('reset-modal');
+  const modalCard = document.getElementById('reset-modal-card');
+  const closeModalBtn = document.getElementById('close-modal-btn');
+  const streakCounter = document.getElementById('streak-counter-value');
+
+  if (triggerBtn && modal && closeModalBtn) {
+    triggerBtn.addEventListener('click', () => {
+      // Simulate API call and open modal
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modalCard.classList.remove('scale-95');
+      modalCard.classList.add('scale-100');
+
+      // Update streak in UI
+      if (streakCounter && streakCounter.textContent === '14') {
+        setTimeout(() => {
+          streakCounter.textContent = '15';
+          streakCounter.classList.add('text-secondary');
+        }, 600);
+      }
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modalCard.classList.add('scale-95');
+      modalCard.classList.remove('scale-100');
+    });
+
+    // Close on backdrop click
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('opacity-0', 'pointer-events-none');
+        modalCard.classList.add('scale-95');
+        modalCard.classList.remove('scale-100');
+      }
+    });
+  }
+</script></main><footer class="w-full bg-surface-container-lowest/80 backdrop-blur-md py-space-lg"><div class="w-full px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-space-md font-label-sm text-label-sm text-on-surface-variant"><div>FocusPulse • Cyber-Academic Focus OS</div><div class="flex items-center gap-space-lg"><span class="text-on-surface-variant">FastAPI Engine v2.4</span><span class="text-on-surface-variant">SQLite Sync: Latency 8ms</span><span class="text-on-surface-variant">Local Cache: Synchronized</span></div></div></footer></body></html>
